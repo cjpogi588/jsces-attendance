@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AttendSys - Analytics</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        .analytics-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
+    </style>
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="brand fade-in-up">
+                <div class="brand-wrapper">
+                    <div class="brand-logo"><i class="fa-solid fa-book-open-reader"></i></div>
+                    <div class="brand-text"><h2>JSCES</h2><p>6-Venus</p></div>
+                </div>
+                <button class="sidebar-toggle-btn" id="closeSidebarBtn"><i class="fa-solid fa-bars"></i></button>
+            </div>
+            <nav class="nav-menu">
+                <a href="dashboard.html" class="nav-item fade-in-up delay-1"><i class="fa-solid fa-border-all"></i><span>Dashboard</span></a>
+                <a href="student.html" class="nav-item fade-in-up delay-2"><i class="fa-solid fa-users"></i><span>Student</span></a>
+                <a href="session.html" class="nav-item fade-in-up delay-3"><i class="fa-solid fa-calendar-days"></i><span>Session</span></a>
+                <a href="analytics.html" class="nav-item fade-in-up delay-4 active"><i class="fa-solid fa-chart-pie"></i><span>Analytics</span></a>
+            </nav>
+            <a href="#" class="nav-item logout-btn fade-in-up delay-4"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Log out</span></a>
+        </aside>
+
+        <main class="main-content">
+            <header class="page-header fade-in-up">
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <button class="mobile-menu-btn" id="openSidebarBtn"><i class="fa-solid fa-bars"></i></button>
+                    <div>
+                        <h1>Analytics & Reports</h1>
+                        <p>Analyze trends and identify at-risk students.</p>
+                    </div>
+                </div>
+                <button id="exportGlobalCsvBtn" class="btn-primary" style="background: white; border: 1px solid #e2e8f0; color: var(--text-dark); box-shadow: var(--shadow-sm);">
+                    <i class="fa-solid fa-file-csv" style="color: var(--color-primary);"></i> Export CSV
+                </button>
+            </header>
+
+            <div class="stats-grid">
+                <div class="stat-card card-hover fade-in-up delay-1">
+                    <div class="stat-header">
+                        <span class="stat-title">Average Attendance</span>
+                        <div class="stat-icon bg-green-light text-green"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                    </div>
+                    <h2 id="statAvgAtt">0%</h2>
+                </div>
+                <div class="stat-card card-hover fade-in-up delay-2">
+                    <div class="stat-header">
+                        <span class="stat-title">Perfect Attendees</span>
+                        <div class="stat-icon bg-primary-light text-primary" style="background: var(--color-primary-light); color: var(--color-primary);"><i class="fa-solid fa-medal"></i></div>
+                    </div>
+                    <h2 id="statPerfect">0</h2>
+                </div>
+                <div class="stat-card card-hover fade-in-up delay-3">
+                    <div class="stat-header">
+                        <span class="stat-title">Late Arrivals</span>
+                        <div class="stat-icon" style="background: var(--gold-pale); color: var(--gold);"><i class="fa-solid fa-clock"></i></div>
+                    </div>
+                    <h2 id="statLateArrivals" style="color: var(--gold);">0</h2>
+                </div>
+                <div class="stat-card card-hover fade-in-up delay-3">
+                    <div class="stat-header">
+                        <span class="stat-title">At Risk (High Absences)</span>
+                        <div class="stat-icon bg-red-light text-red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    </div>
+                    <h2 class="text-red" id="statAtRisk">0</h2>
+                </div>
+            </div>
+
+            <div class="analytics-grid">
+
+                <div class="card card-hover fade-in-up delay-4">
+                    <div style="width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3 style="margin:0; font-size: 1.2rem; font-weight: 800;">Attendance Trends <span style="color: var(--text-muted); font-weight: 500; font-size: 0.9rem;">(Last 7 Sessions)</span></h3>
+                        <div style="width: 36px; height: 36px; background: var(--bg-main); border-radius: 10px; display: flex; justify-content: center; align-items: center; color: var(--text-muted);"><i class="fa-solid fa-chart-simple"></i></div>
+                    </div>
+                    <div style="position: relative; height: 320px; width: 100%; display: flex; justify-content: center; align-items: center; flex-direction: column;" id="chartEmptyState">
+                        <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 2rem; color: #cbd5e1; margin-bottom: 10px;"></i>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Loading visualization...</p>
+                    </div>
+                    <canvas id="attendanceChart" style="display: none;"></canvas>
+                </div>
+
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
